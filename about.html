@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqua Vessel Project - About</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        .header {
+            width: 100%;
+            max-width:1300px;
+            background: rgba(255, 255, 255, 1);
+            height:65px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            padding: 1rem 1rem;
+            position: fixed;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 35px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000000;
+        }
+        
+        .logo-text span {
+            color: #0099ff;
+        }
+        
+        .back-btn {
+            background: #00000096;
+            color: white;
+            border: none;
+            padding: 0.3rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .back-btn:hover {
+            background: #000000ff;
+            color:white;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 300px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .content-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 60px;
+            margin-bottom: 1px;
+        }
+        
+        .about-section {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        
+        .chart-section {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .chart-container {  
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 20px 0;
+            height: 450px; /* ← Change this value to increase height */
+            perspective: 1000px;
+            perspective: 1000px;
+        }
+        
+        .chart-flip-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .chart-flip-card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .chart-front, .chart-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.357);
+        }
+        
+        .chart-back {
+            transform: rotateY(180deg);
+            padding: 30px;
+            text-align: center;
+            color: white;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        
+        .chart-back.profit { background: linear-gradient(135deg, #1a2980, #26d0ce); }
+        .chart-back.operations { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .chart-back.research { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .chart-back.environment { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .chart-back.crew { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        
+        .chart-back-content {
+            width: 100%;
+            max-width: 100%;
+        }
+        
+        .chart-back-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .chart-back-desc {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .info-list {
+            text-align: left;
+            margin-top: 20px;
+        }
+        
+        .info-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: rgba(0, 0, 0, 0.29);
+            border-radius: 6px;
+            border-left: 4px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .info-label {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .info-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .flip-indicator {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #000000;
+            font-size: 0.8rem;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-5px);}
+            60% {transform: translateX(-50%) translateY(-3px);}
+        }
+        
+        .info-box {
+            background: #f9f9f9;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            width: 100%;
+            display: none;
+        }
+        
+        .info-box.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .info-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #000000;
+        }
+        
+        .info-description {
+            color: #000000;
+            margin-bottom: 15px;
+        }
+        
+        .info-stats {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #000000;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #000000;
+        }
+        
+        .mission-section {
+            background: rgb(255, 255, 255);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0);
+            margin-bottom: 30px;
+        }
+        
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .mission-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .mission-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .mission-icon {
+            font-size: 2.5rem;
+            color: #000000;
+            margin-bottom: 15px;
+        }
+        
+        .mission-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #000000;
+        }
+        
+        .stats-section {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-top: 20px;
+        }
+        
+        .stat-item-large {
+            text-align: center;
+            padding: 15px;
+            min-width: 200px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label-large {
+            color: #000000;
+            font-size: 16px;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background-color: #000000;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        h2 {
+            color: #000000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        h3 {
+            color: #000000;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: #292929;
+        }
+        
+        .highlight {
+            color: #249ccc;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            .stats-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .chart-container {
+                height: 350px;
+            }
+            
+            .chart-back {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header">
+            <div class="logo">
+                <img src="LOGO.jpg" alt="Aqua Vessels Logo">
+                <div class="logo-text">Aqua<span>Vessels</span></div>
+            </div>
+        
+        <a href="javascript:history.back()" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back
+        </a>
+        </div>
+    </header>
+    
+        <div class="content-wrapper">
+            <div class="about-section">
+                <h1>ABOUT </h1>
+                <P>                            </P>
+                <p>Established in 1995, Aqua Vessel Shipping Company has grown from a regional carrier to a global maritime transportation leader. With headquarters in Singapore and operational offices in Rotterdam, Hamburg, and Shanghai, we serve clients across six continents.</p>
+                
+                <p>Our diverse fleet includes <span class="highlight">container vessels</span>, <span class="highlight">bulk carriers</span>, <span class="highlight">tanker ships</span>, and <span class="highlight">specialized heavy-lift vessels</span> capable of handling complex cargo requirements. We continuously invest in vessel modernization and crew training to maintain our industry-leading position.</p>
+                
+                <p>We operate regular services on key global trade routes, with a focus on the Asia-Europe and Trans-Pacific corridors. Our advanced tracking systems provide real-time visibility of cargo, ensuring transparency and reliability for our clients.</p>
+                
+                <h3>Company Milestones</h3>
+                <ul style="padding-left: 20px; margin-bottom: 20px;">
+                    <li>Founded in 1995 with 3 vessels</li>
+                    <li>Expanded to European routes in 2005</li>
+                    <li>Launched our first eco-friendly vessel in 2015</li>
+                    <li>Achieved ISO 14001 environmental certification in 2018</li>
+                    <li>Reached fleet size of 45 vessels in 2023</li>
+                </ul>
+            </div>
+            
+            <div class="chart-section">
+                <div class="chart-container">
+                    <div class="chart-flip-card" id="flipCard">
+                        <div class="chart-front">
+                            <canvas id="projectChart"></canvas>
+                        </div>
+                        <div class="chart-back profit" id="chartBack">
+                            <div class="chart-back-content">
+                                <div class="chart-back-title" id="flipTitle">Fleet Operations (35%)</div>
+                                <div class="chart-back-desc" id="flipDesc">Resources allocated to vessel operations and maintenance</div>
+                                
+                                <div class="info-list" id="infoList">
+                                    <div class="info-list-item">
+                                        <span class="info-label">Fuel & Lubricants</span>
+                                        <span class="info-value">45%</span>
+                                    </div>
+                                    <div class="info-list-item">
+                                        <span class="info-label">Maintenance</span>
+                                        <span class="info-value">30%</span>
+                                    </div>
+                                    <div class="info-list-item">
+                                        <span class="info-label">Port Charges</span>
+                                        <span class="info-value">15%</span>
+                                    </div>
+                                    <div class="info-list-item">
+                                        <span class="info-label">Insurance</span>
+                                        <span class="info-value">10%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-indicator">
+                        <i class="fas fa-mouse-pointer"></i> Click any segment
+                    </div>
+                </div>
+                <div class="info-box" id="infoBox">
+                    <div class="info-title" id="infoTitle">Company Operations</div>
+                    <div class="info-description" id="infoDescription">Click on any segment of the pie chart to view detailed information about that category.</div>
+                    
+                </div>
+            </div>
+        
+        
+<div class="mission-section">
+            <h1>OUR MISSION</h1>
+            <p>Aqua Vessel Shipping Company is dedicated to providing world-class maritime transportation services through our modern fleet of vessels. We prioritize safety, efficiency, and environmental responsibility in all our operations.</p>
+            
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-ship"></i>
+                    </div>
+                    <div class="mission-title">Modern Fleet</div>
+                    <p>Operating a diverse fleet of container ships, bulk carriers, and specialized vessels</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="mission-title">Global Reach</div>
+                    <p>Serving major ports across Asia, Europe, and the Americas with reliable schedules</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="mission-title">Safety First</div>
+                    <p>Implementing rigorous safety protocols and continuous crew training programs</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="mission-title">Partnership</div>
+                    <p>Building long-term relationships with clients through exceptional service</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content-wrapper">
+            <div class="about-section"style="margin-top:-100px;">
+                <h1 class="section-title">OUR SOLUTIONS</h1>
+                 <div class="solutions-content" >
+                <p>GlobalShip Logistics provides comprehensive supply chain solutions to businesses of all sizes.As well as being a global leader in container shipping, our worldwide teams of industry specific experts mean we can offer our customers round-the-clock personalised service. This ensures we deliver fast and reliable transit times, and that we provide the best solutions for your needs. We leverage our global network, advanced technology, and industry expertise to optimize your logistics operations, reduce costs, and improve efficiency.</p>
+                <p>With customized solutions for various industries, we ensure your cargo reaches its destination safely and on time, wherever in the world it needs to go.At MSC we pride ourselves on being a global container shipping company that delivers tailored solutions designed to meet the specific needs of each of our customers. Regardless of your cargo type, or final destination, we offer versatile solutions that cover air, land, and sea.</p>
+                </div>
+            </div>
+    </div>            
+        
+    <footer>
+        <div class="footer-container">
+            <div class="copyright">
+                &copy; 2025 Aqua Vessels. All rights reserved. | Privacy Policy | Terms of Service
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Data for the pie chart
+        const chartData = {
+            labels: ['Fleet Operations', 'Crew & Staff', 'Fuel & Energy', 'Port Operations', 'Administrative'],
+            datasets: [{
+                data: [35, 25, 20, 12, 8],
+                backgroundColor: [
+                    '#1a2980',
+                    '#2ecc71',
+                    '#e74c3c',
+                    '#f39c12',
+                    '#9b59b6'
+                ],
+                borderWidth: 2,
+                borderColor: '#fff',
+                hoverOffset: 8
+            }]
+        };
+
+        // Information for each chart segment
+        const segmentInfo = {
+            'Fleet Operations': {
+                title: 'Fleet Operations (35%)',
+                shortDesc: 'Resources allocated to vessel operations and maintenance',
+                colorClass: 'profit',
+                description: 'Breakdown of operational costs for our vessel fleet.',
+                stats: [
+                    { value: '45%', label: 'Fuel & Lubricants' },
+                    { value: '30%', label: 'Maintenance' },
+                    { value: '15%', label: 'Port Charges' },
+                    { value: '10%', label: 'Insurance' }
+                ]
+            },
+            'Crew & Staff': {
+                title: 'Crew & Staff (25%)',
+                shortDesc: 'Investment in our maritime professionals and shore staff',
+                colorClass: 'operations',
+                description: 'Allocation for our skilled crew members and support staff.',
+                stats: [
+                    { value: '850+', label: 'Total Employees' },
+                    { value: '92%', label: 'Retention Rate' },
+                    { value: '18%', label: 'Training Budget' },
+                    { value: '4.7/5', label: 'Satisfaction Score' }
+                ]
+            },
+            'Fuel & Energy': {
+                title: 'Fuel & Energy (20%)',
+                shortDesc: 'Expenditure on vessel fuel and energy efficiency initiatives',
+                colorClass: 'research',
+                description: 'Investment in fuel and energy efficiency technologies.',
+                stats: [
+                    { value: '12%', label: 'Savings from Efficiency' },
+                    { value: '5', label: 'Hybrid Vessels' },
+                    { value: '15%', label: 'Alternative Fuels' },
+                    { value: '8%', label: 'Carbon Offset' }
+                ]
+            },
+            'Port Operations': {
+                title: 'Port Operations (12%)',
+                shortDesc: 'Costs associated with port calls and cargo handling',
+                colorClass: 'environment',
+                description: 'Expenses related to port operations and cargo handling.',
+                stats: [
+                    { value: '180+', label: 'Ports Served' },
+                    { value: '98.7%', label: 'On-Time Performance' },
+                    { value: '45 min', label: 'Avg. Turnaround' },
+                    { value: '12%', label: 'Budget Allocation' }
+                ]
+            },
+            'Administrative': {
+                title: 'Administrative (8%)',
+                shortDesc: 'Corporate overhead and management expenses',
+                colorClass: 'crew',
+                description: 'Corporate management and administrative costs.',
+                stats: [
+                    { value: '5', label: 'Global Offices' },
+                    { value: '8%', label: 'Total Budget' },
+                    { value: '15', label: 'Management Team' },
+                    { value: '24/7', label: 'Operations Center' }
+                ]
+            }
+        };
+
+        // Create the pie chart
+        const ctx = document.getElementById('projectChart').getContext('2d');
+        let flipTimeout;
+
+        const projectChart = new Chart(ctx, {
+            type: 'pie',
+            data: chartData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                animation: {
+                    animateScale: true,
+                    animateRotate: true
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            usePointStyle: true,
+                            pointStyle: 'circle'
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.label}: ${context.parsed}%`;
+                            }
+                        }
+                    }
+                },
+                onClick: (e, elements) => {
+                    if (elements.length > 0) {
+                        const index = elements[0].index;
+                        const label = chartData.labels[index];
+                        
+                        // Show flip animation with information
+                        showFlipAnimation(label);
+                        displaySegmentInfo(label);
+                    }
+                }
+            }
+        });
+
+        // Function to show flip animation with segment information
+        function showFlipAnimation(label) {
+            const flipCard = document.getElementById('flipCard');
+            const chartBack = document.getElementById('chartBack');
+            const flipTitle = document.getElementById('flipTitle');
+            const flipDesc = document.getElementById('flipDesc');
+            const infoList = document.getElementById('infoList');
+            
+            const info = segmentInfo[label];
+            
+            // Remove all color classes
+            chartBack.classList.remove('profit', 'operations', 'research', 'environment', 'crew');
+            
+            // Add the specific color class for this segment
+            chartBack.classList.add(info.colorClass);
+            
+            // Update the back card content
+            flipTitle.textContent = info.title;
+            flipDesc.textContent = info.shortDesc;
+            
+            // Update the info list
+            infoList.innerHTML = '';
+            info.stats.forEach(stat => {
+                const listItem = document.createElement('div');
+                listItem.className = 'info-list-item';
+                listItem.innerHTML = `
+                    <span class="info-label">${stat.label}</span>
+                    <span class="info-value">${stat.value}</span>
+                `;
+                infoList.appendChild(listItem);
+            });
+            
+            // Flip the card
+            flipCard.classList.add('flipped');
+            
+            // Clear any existing timeout
+            if (flipTimeout) {
+                clearTimeout(flipTimeout);
+            }
+            
+            // Flip back after 4 seconds
+            flipTimeout = setTimeout(() => {
+                flipCard.classList.remove('flipped');
+            }, 4000);
+        }
+
+        // Function to display information when a segment is clicked
+        function displaySegmentInfo(label) {
+            const info = segmentInfo[label];
+            const infoBox = document.getElementById('infoBox');
+            const infoTitle = document.getElementById('infoTitle');
+            const infoDescription = document.getElementById('infoDescription');
+            const infoStats = document.getElementById('infoStats');
+            
+            // Update the info box content
+            infoTitle.textContent = info.title;
+            infoDescription.textContent = info.description;
+            
+            // Clear previous stats
+            infoStats.innerHTML = '';
+            
+            // Add new stats
+            info.stats.forEach(stat => {
+                const statElement = document.createElement('div');
+                statElement.className = 'stat-item';
+                statElement.innerHTML = `
+                    <div class="stat-value">${stat.value}</div>
+                    <div class="stat-label">${stat.label}</div>
+                `;
+                infoStats.appendChild(statElement);
+            });
+            
+            // Show the info box with animation
+            infoBox.classList.remove('active');
+            setTimeout(() => {
+                infoBox.classList.add('active');
+            }, 10);
+        }
+
+        // Initialize with the first segment info
+        displaySegmentInfo('Fleet Operations');
+    </script>
+</body>
+</html>

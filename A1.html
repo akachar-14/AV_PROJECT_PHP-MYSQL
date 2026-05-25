@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangalore Explorer</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #992727;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        .title1{
+        position: absolute;
+        top: 100px; /* Move it closer to the top - adjust the value as needed */
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 60px;
+        color: rgb(0, 0, 0); /* or white depending on your background */
+        font-weight: bold;
+        font-family: 'Times New Roman', Times, serif;
+        }
+        .title2 {
+        position: absolute;
+        top: 170px; /* Move it closer to the top - adjust the value as needed */
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 50px;
+        color: rgb(226, 39, 39); /* or white depending on your background */
+        font-weight: lighter;
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+        
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(170deg, #000000,#696969, #000000);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* Section Styles */
+        section {
+            min-height: 100vh;
+            padding: 100px 50px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #000000;
+            text-align: center;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #000000, #000000);
+            border-radius: 2px;
+        }
+        
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 4px solid #000000;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #000000;
+        }
+        
+        .card-text {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        /* Section-specific colors */
+       #home {
+    background: url('https://www.mangalorecabs.in/images/slider/0.jpg') center/cover no-repeat, #ffffff;
+    color: white;
+    text-align: top;
+}
+        
+        #home .section-title {
+           
+            color: rgb(0, 0, 0);
+        }
+        
+        #about-bangalore {
+            background: linear-gradient(90deg, #e5f8ff,#ffe9fc, #fff5e7);
+        }
+        
+        #temples {
+            background: linear-gradient(90deg, #d7cfdd,#cfdadc, #dbd6d0);
+        }
+        
+        #sports {
+           background: linear-gradient(90deg, #d2d2e0,#9b9b9b, #eeffe7);
+        }
+        
+        #shopping-malls {
+            background: linear-gradient(90deg, #d3d3e5,#cfd2db, #e3dbcf);
+        }
+        
+        #it-companies {
+            background: linear-gradient(90deg, #e7f8ff,#dedace, #e6fcff);
+        }
+        
+        #banking-finance {
+            background: linear-gradient(90deg, #c6c6c6,#ccdee3, #d9d1c7);
+        }
+        
+        #entertainment {
+            background: linear-gradient(90deg, #a0d1e3,#e7e5cc, #babed5);
+        }
+        
+        #hotels {
+            background: linear-gradient(90deg, #fffeea,#ffedfc, #fff6e9);
+        }
+        
+        #hospitals {
+            background: linear-gradient(90deg, #a0d1e3,#fff5e7, #fde2ff);
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #000000, #000000);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about-bangalore">About Bangalore</a></li>
+            <li><a href="#temples">Temples</a></li>
+            <li><a href="#sports">Sports</a></li>
+            <li><a href="#shopping-malls">Shopping Malls</a></li>
+            <li><a href="#it-companies">IT Companies</a></li>
+            <li><a href="#banking-finance">Banking & Finance</a></li>
+            <li><a href="#entertainment">Entertainment</a></li>
+            <li><a href="#hotels">Hotels</a></li>
+            <li><a href="#hospitals">Hospitals</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <h1 class="title1">BANGALORE</h1>
+        <h4 class="title2">EXPLORER</h4>
+    </section>
+
+    <!-- About Bangalore Section -->
+    <section id="about-bangalore">
+        <h2 class="section-title">About Bangalore</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://cf-img-a-in.tosshub.com/sites/visualstory/stories/2023_02/story_23865/assets/6.jpeg?time=1677226126" alt="Bangalore Skyline">
+                <div class="card-content">
+                    <h3 class="card-title">Garden City</h3>
+                    <p class="card-text">Bangalore is known as the Garden City of India due to its many green spaces, parks, and tree-lined streets. The city's pleasant climate makes it ideal for gardens and outdoor activities.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://media.licdn.com/dms/image/v2/C5612AQECw7EPyGVnOA/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1520197247243?e=2147483647&v=beta&t=tu4wilDukuuH_dehCmsazP-tLBIa69F7zJThaQEUMw8" alt="Bangalore Tech Park">
+                <div class="card-content">
+                    <h3 class="card-title">Silicon Valley of India</h3>
+                    <p class="card-text">Home to numerous IT companies and startups, Bangalore is India's leading technology hub. The city contributes significantly to India's IT exports and innovation ecosystem.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/61/53/05/caption.jpg?w=1200&h=-1&s=1" alt="Bangalore Culture">
+                <div class="card-content">
+                    <h3 class="card-title">Cultural Melting Pot</h3>
+                    <p class="card-text">Bangalore is a cosmopolitan city with diverse cultures, cuisines, and languages. It seamlessly blends traditional South Indian culture with modern, global influences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Temples Section -->
+    <section id="temples">
+        <h2 class="section-title">Temples</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://www.iskconbangalore.org/wp-content/uploads/2016/01/g01-night-view-of-iskcon-bangalore.jpg" alt="ISKCON Temple">
+                <div class="card-content">
+                    <h3 class="card-title">ISKCON Temple</h3>
+                    <p class="card-text">One of the largest ISKCON temples in the world, this magnificent structure is dedicated to Lord Krishna. The temple complex includes a cultural center, museum, and vegetarian restaurant.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://media1.thrillophilia.com/filestore/zw75kkja5delhclmlnm6b8qifksv_1574332718_shutterstock_1383873446.jpg?w=400&dpr=2" alt="Bull Temple">
+                <div class="card-content">
+                    <h3 class="card-title">Bull Temple</h3>
+                    <p class="card-text">Famous for its massive Nandi (bull) statue carved from a single rock, this 16th-century Dravidian-style temple is one of Bangalore's oldest and most revered religious sites.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh-Srvgac9kd88PFyrsGAgDbKymFJ9SsRMDocfXOqrpCjyTiDXT96scM5xnbr3zdR-4ZwONAURbuu7zGpzBpbtHJro_csjbdSQtYCs0rdlyk-vc8hjyoCm3xl1-t_1we-tjdG0sOlSFS0MT3DKdLvpQUBa__uOSS0STOBNl4e30myQq4yK44hQFWalSRJw/w1200-h630-p-k-no-nu/Dodda%20Ganapathi%20Temple%20History%20-%20Bengaluru%20Big%20Ganesha%20Temple.jpg" alt="Dodda Ganapathi Temple">
+                <div class="card-content">
+                    <h3 class="card-title">Dodda Ganapathi Temple</h3>
+                    <p class="card-text">This ancient temple houses a massive 18-foot tall monolithic statue of Lord Ganesha, one of the largest in the world. The temple attracts devotees from all over the country.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sports Section -->
+    <section id="sports">
+        <h2 class="section-title">Sports</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://dxn76xj9mnmqa.cloudfront.net/stadium_images/2019-12-11.jpg" alt="M. Chinnaswamy Stadium">
+                <div class="card-content">
+                    <h3 class="card-title">M. Chinnaswamy Stadium</h3>
+                    <p class="card-text">The home ground of Royal Challengers Bangalore and one of India's premier cricket venues. Known for its lively atmosphere and hosting memorable international matches.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://i.ytimg.com/vi/PkrXQCSHo2A/maxresdefault.jpg" alt="Kanteerava Stadium">
+                <div class="card-content">
+                    <h3 class="card-title">Kanteerava Stadium</h3>
+                    <p class="card-text">A multi-purpose stadium that hosts football, athletics, and other sports events. It's the home ground for Bengaluru FC and has hosted several international competitions.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://static.toiimg.com/photo/imgsize-594254,msid-61970436/61970436.jpg" alt="Bangalore Golf Club">
+                <div class="card-content">
+                    <h3 class="card-title">Bangalore Golf Club</h3>
+                    <p class="card-text">One of India's oldest golf clubs, established in 1876. The 18-hole course is set amidst lush greenery in the heart of the city, offering a challenging game for golf enthusiasts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Malls Section -->
+    <section id="shopping-malls">
+        <h2 class="section-title">Shopping Malls</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://girimun.com/wp-content/uploads/2019/07/01-Market-City-Bangalore-1-e1566973184927.jpg" alt="Phoenix Marketcity">
+                <div class="card-content">
+                    <h3 class="card-title">Phoenix Marketcity</h3>
+                    <p class="card-text">One of Bangalore's largest malls with over 1 million sq ft of retail space. Features international brands, multiplex cinema, food court, and entertainment zones.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://static.tripzilla.in/media/48846/conversions/9c7a0d63-2494-4227-8e1c-aca373046976-w768.webp" alt="UB City">
+                <div class="card-content">
+                    <h3 class="card-title">UB City</h3>
+                    <p class="card-text">Bangalore's most luxurious mall with high-end international brands, fine dining restaurants, and premium office spaces. Known for its stunning architecture and upscale ambiance.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://www.fabhotels.com/blog/wp-content/uploads/2019/04/Orion-Mall.jpg" alt="Orion Mall">
+                <div class="card-content">
+                    <h3 class="card-title">Orion Mall</h3>
+                    <p class="card-text">A popular shopping destination in Rajajinagar featuring a mix of national and international brands, entertainment options, and diverse dining choices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IT Companies Section -->
+    <section id="it-companies">
+        <h2 class="section-title">IT Companies</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://www.infosys.com/content/dam/infosys-web/en/newsroom/events/2023/responsible-ai-summit-2023/hero-banner-mob.jpg" alt="Infosys Campus">
+                <div class="card-content">
+                    <h3 class="card-title">Infosys</h3>
+                    <p class="card-text">One of India's IT giants headquartered in Bangalore. The Infosys campus in Electronic City is a landmark with its modern architecture and extensive facilities.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/S3_and_S4_Building_SJP2_Wipro_Sarjapur_office_Photo_182805.jpg/2560px-S3_and_S4_Building_SJP2_Wipro_Sarjapur_office_Photo_182805.jpg" alt="Wipro Office">
+                <div class="card-content">
+                    <h3 class="card-title">Wipro</h3>
+                    <p class="card-text">Another global IT leader with its headquarters in Bangalore. Wipro's campuses across the city employ thousands of IT professionals working on global projects.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Ananta_1.width-500.format-webp.webp" alt="Google Office">
+                <div class="card-content">
+                    <h3 class="card-title">Google</h3>
+                    <p class="card-text">Google's Bangalore office is its largest outside the US. The tech giant has significant operations in the city, including engineering, research, and development teams.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banking and Finance Section -->
+    <section id="banking-finance">
+        <h2 class="section-title">Banking & Finance</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://images.livemint.com/rf/Image-621x414/LiveMint/Period1/2015/04/13/Photos/rbi.JPG" alt="RBI Bangalore">
+                <div class="card-content">
+                    <h3 class="card-title">Reserve Bank of India</h3>
+                    <p class="card-text">The Bangalore office of India's central bank plays a crucial role in monetary policy implementation and regulation of financial institutions in South India.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://photos.wikimapia.org/p/00/05/66/61/10_big.jpg" alt="Canara Bank">
+                <div class="card-content">
+                    <h3 class="card-title">Canara Bank</h3>
+                    <p class="card-text">Headquartered in Bangalore, Canara Bank is one of India's largest public sector banks with a rich history dating back to 1906.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://www.mangaloretoday.com/contentfiles/2024/aug/ktka%2030aug24.jpg" alt="Karnataka Bank">
+                <div class="card-content">
+                    <h3 class="card-title">Karnataka Bank</h3>
+                    <p class="card-text">A major private sector bank headquartered in Mangalore but with significant operations and corporate offices in Bangalore.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entertainment Section -->
+    <section id="entertainment">
+        <h2 class="section-title">Entertainment</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://media.assettype.com/outlooktraveller%2F2025-04-29%2Frl32ykdd%2FWonderla-Bengaluru-Park" alt="Wonderla">
+                <div class="card-content">
+                    <h3 class="card-title">Wonderla</h3>
+                    <p class="card-text">Bangalore's premier amusement park with thrilling rides, water attractions, and entertainment shows. A perfect weekend getaway for families and friends.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://pimwp.s3-accelerate.amazonaws.com/2021/10/PVR.jpg" alt="PVR Cinemas">
+                <div class="card-content">
+                    <h3 class="card-title">PVR Cinemas</h3>
+                    <p class="card-text">One of India's largest cinema chains with multiple locations across Bangalore, offering premium movie-watching experiences including IMAX and 4DX screens.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/a0/d6/99/hard-rock-cafe-tampa.jpg?w=900&h=500&s=1" alt="Hard Rock Cafe">
+                <div class="card-content">
+                    <h3 class="card-title">Hard Rock Cafe</h3>
+                    <p class="card-text">The iconic music-themed restaurant and bar located in St. Marks Road, known for its lively atmosphere, American cuisine, and rock memorabilia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hotels Section -->
+    <section id="hotels">
+        <h2 class="section-title">Hotels</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/48254908.jpg?k=ce6fb7f862332a9baf41424b06770027cdc104b3201dacf9fd20a7bbf6df295c&o=&hp=1" alt="The Leela Palace">
+                <div class="card-content">
+                    <h3 class="card-title">The Leela Palace</h3>
+                    <p class="card-text">A luxury five-star hotel known for its palatial architecture, exquisite dining options, and world-class amenities. One of Bangalore's most prestigious hotels.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://www.bangalorehotels.org/data/Photos/700x500w/15726/1572666/1572666833/bangalore-taj-west-end-hotel-photo-1.JPEG" alt="Taj West End">
+                <div class="card-content">
+                    <h3 class="card-title">Taj West End</h3>
+                    <p class="card-text">A heritage luxury hotel spread across 20 acres of lush gardens. Known for its colonial charm, excellent service, and tranquil ambiance in the city center.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/506206157.jpg?k=20f35e46ae56b0fe34b36921d708e1f24108339f94a50f070166a39eadf1ce2d&o=" alt="ITC Gardenia">
+                <div class="card-content">
+                    <h3 class="card-title">ITC Gardenia</h3>
+                    <p class="card-text">A luxury business hotel with eco-friendly initiatives, featuring award-winning restaurants, spa facilities, and premium meeting spaces.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hospitals Section -->
+    <section id="hospitals">
+        <h2 class="section-title">Hospitals</h2>
+        <div class="card-container">
+            <div class="card">
+                <img src="https://www.manipalhospitals.com/yeshwanthpur/assets/images/about/About_US.webp" alt="Manipal Hospital">
+                <div class="card-content">
+                    <h3 class="card-title">Manipal Hospital</h3>
+                    <p class="card-text">One of Bangalore's premier multi-specialty hospitals known for its advanced medical technology and expert healthcare professionals across various specialties.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://content.jdmagicbox.com/v2/comp/bangalore/v6/080pxx80.xx80.110912200944.h2v6/catalogue/narayana-hrudayala-limited-bommasandra-industrial-area-bangalore-cardiologists-1dqb1uv.jpg" alt="Narayana Health City">
+                <div class="card-content">
+                    <h3 class="card-title">Narayana Health City</h3>
+                    <p class="card-text">A massive healthcare facility offering affordable quality care with world-class infrastructure and specialists in cardiac, neuro, and cancer care.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="https://medaviate.com/wp-content/uploads/2024/11/fortis_hospital_bangalore.jpg" alt="Fortis Hospital">
+                <div class="card-content">
+                    <h3 class="card-title">Fortis Hospital</h3>
+                    <p class="card-text">A leading multi-specialty hospital known for its excellence in cardiac care, orthopedics, neurology, and emergency medicine services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <a href="#home" class="back-to-top" id="backToTop">↑</a>
+
+    <script>
+        // Show/hide back to top button based on scroll position
+        window.addEventListener('scroll', function() {
+            var backToTop = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqua Vessels</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <style>    
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        .header {
+            width: 100%;
+            max-width: 1250px;
+            background: rgba(255, 255, 255, 1);
+            height:65px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+            padding: 1rem 1rem;
+            position: fixed;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 35px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000000;
+        }
+        
+        .logo-text span {
+            color: #0099ff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 0px;
+        }
+        
+        nav ul li a {
+            color: #000000;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            color: #3498db;
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        /* Hero Section */
+         .video-card-section {
+            padding: 30px 0;
+            background-color:#ffffff ;
+        }
+        
+        .video-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.615);
+            width: 100%;
+            height: 80%;
+            max-width: 100%;
+            margin-top: 60px ;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 470px;
+            overflow: hidden;
+        }
+        
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+           
+        }
+        
+        .video-content {
+            position: absolute;       /* place text over video */
+            top: 20px;                /* distance from top */
+            left: 50%;                /* center horizontally */
+            transform: translateX(-50%);
+            text-align: center;
+            width: auto;
+            padding: 0;  
+            z-index: 2;             
+            background: none;         /* remove white background */
+        }
+
+        .video-content h2 {
+            color: rgb(0, 0, 0);             /* make text visible on video */
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0;
+            text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.597);  /* add shadow for readability */
+        }
+
+        .video-content p {
+            color: #000000;
+            font-size: 1rem;
+            font-weight: lighter; 
+            margin: 0;
+            text-shadow: 2px 2px 6px rgba(255, 255, 255, 0.597);           /* hide paragraph if you don't need it */
+        }
+
+        /* Solutions Section */
+        .solutions {
+            padding: 80px 0;
+            background-color: white;
+            text-align: center;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #000000;
+            font-size: 32px;
+            display: inline-block;
+            border-bottom: 3px solid #000000;
+            padding-bottom: 5px;
+            }
+        
+        .solutions-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 18px;
+            color: #000000;
+            line-height: 1.8;
+        }
+
+        /* 3D Model Section */
+        .model-section {
+            padding: 60px 0;
+            background-color: white;
+            text-align: center;
+        }
+        
+        .model-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #000000;
+            font-size: 32px;
+            display: inline-block;
+            border-bottom: 3px solid #000000;
+            padding-bottom: 5px;
+        }
+        
+        .model-container {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+        
+        .card {
+            width: 100%;
+            max-width: 1200px;
+            height: 40%;
+            max-height: 450px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow:  0 5px 10px rgba(0, 0, 0, 0.707);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            padding: 25px 30px;
+            background: linear-gradient(to right, #1a2980, #26d0ce);
+            color: white;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-header h1 {
+            font-size: 32px;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+        
+        .model-container1 {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            background: linear-gradient(to bottom, #ffffff, #ffffff);
+            overflow: hidden;
+        }
+        
+        #model-viewer {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #333;
+            font-size: 18px;
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .spinner {
+            border: 5px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 5px solid #1a2980;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .instructions {
+            padding: 15px 30px;
+            text-align: center;
+            color: #000000;
+            font-size: 14px;
+            background: #f9f9f9;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .control-btn {
+            background: #1a2980;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.3s;
+        }
+        
+        .control-btn:hover {
+            background: #000000;
+        }
+        
+        .error-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #e74c3c;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            max-width: 80%;
+            display: none;
+            z-index: 20;
+        }
+        
+        .error-message h3 {
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        
+        .error-message p {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .stats {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 10;
+        }
+        
+        @media (max-width: 768px) {
+            .card-header h1 {
+                font-size: 24px;
+            }
+            
+            .model-container1 {
+                height: 400px;
+            }
+            
+            .instructions {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background:url('https://console.reallogistics.vn/storage/Banner%20Service/banner-transportation.webp');
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(45, 45, 45, 0.5);
+            backdrop-filter: blur(300px);
+            padding: 100px ;
+            color: rgb(255, 255, 255);
+            position: relative;
+        }
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.105); /* Dull/dark overlay */
+            backdrop-filter: blur(7px); /* Blur effect */
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .stat-card {
+            padding: 20px 20px;
+            background-color: rgb(255, 255, 255);
+            color:rgb(0, 0, 0);
+            border-radius: 10px;
+            box-shadow: 0 20px 30px rgb(0, 0, 0);
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(8px);
+            background-color: rgb(255, 255, 255);
+        }
+        
+        .stat-number {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-text {
+            font-size: 18px;
+        }
+        
+        /* Services Section */
+
+        
+        /* Slides Section */
+
+        /* Global Operations Section - Vertical Slides */
+        .global-operations {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .operations-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #000000;
+            font-size: 32px;
+            display: inline-block;
+            border-bottom: 3px solid #000000;
+            padding-bottom: 5px;
+        }
+        
+        .vertical-slides {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+        
+        .operation-slide {
+            display: flex;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .slide-image {
+            flex: 1;
+            min-height: 300px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .slide-content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .slide-content h3 {
+            margin-bottom: 20px;
+            color: #000000;
+            font-size: 26px;
+        }
+        
+        .slide-content p {
+            color: #000000;
+            line-height: 1.7;
+            font-size: 17px;
+        }
+        
+        /* Technology Driven Slide - Image on the right */
+        .technology-driven {
+            flex-direction: row-reverse;
+        }
+
+        /* Industries Section */
+        .industries {
+            padding: 80px 0;
+            background-color: white;
+            position: relative;
+        }
+        
+        .industries-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .industries-title {text-align: center;
+            margin-bottom: 50px;
+            color: #000000;
+            font-size: 32px;
+            display: inline-block;
+            border-bottom: 3px solid #000000;
+            padding-bottom: 5px;
+        }
+        
+        .scroll-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .scroll-arrow {
+            width: 40px;
+            height: 40px;
+            background-color: #000000;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .scroll-arrow:hover {
+            background-color: #4f4f4f;
+        }
+        
+        .industries-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 20px 10px;
+            scroll-behavior: smooth;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+        
+        .industries-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Edge */
+        }
+        
+        .industry-card {
+            flex: 0 0 300px;
+            scroll-snap-align: start;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.511);
+            transition: transform 0.3s;
+        }
+        
+        .industry-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .industry-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .industry-content {
+            padding: 20px;
+        }
+        
+        .industry-content h3 {
+            margin-bottom: 10px;
+            color: #000000;
+        }
+        
+        .industry-content p {
+            color: #000000;
+            line-height: 1.5;
+        }
+        
+        .scroll-pad {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 8px;
+        }
+        
+        .scroll-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #6f6f6f;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .scroll-dot.active {
+            background-color: #000000;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #000000;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #ffffff;
+            font-size: 30px;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+            color: #ddd;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ddd;
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+             .industries-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            
+            .scroll-controls {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header">
+            <div class="logo">
+                <img src="LOGO.jpg" alt="Aqua Vessels Logo">
+                <div class="logo-text">Aqua<span>Vessels</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="AV.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li>
+                    <li><a href="user_support.php">SUPPORT</a></li>
+                    <li><a href="login.php">LOGIN</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <!-- Hero Section with Video Background -->
+    <section class="video-card-section" id="home">
+        <div class="container">
+            <div class="video-card">
+                <div class="video-container">
+                    <video autoplay muted sounded loop playsinline>
+                        <source src="shipvideo - Made with Clipchamp.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                     </video>
+                    <div class="video-content">
+                        <h2>SHIPPING & LOGISTICS</h2>
+                        <P>The International Center</P>
+                    </div>
+               </div>
+            </div>
+        </div>           
+    </section>
+        
+
+    <!-- Solutions Section -->
+    <section class="solutions">
+        <div class="container">
+            <h2 class="section-title">OUR SOLUTIONS</h2>
+            <div class="solutions-content">
+                <p>Aqua Vessels provides comprehensive supply chain solutions to businesses of all sizes.As well as being a global leader in container shipping, our worldwide teams of industry specific experts mean we can offer our customers round-the-clock personalised service. This ensures we deliver fast and reliable transit times, and that we provide the best solutions for your needs. We leverage our global network, advanced technology, and industry expertise to optimize your logistics operations, reduce costs, and improve efficiency.</p>
+                <p>With customized solutions for various industries, we ensure your cargo reaches its destination safely and on time, wherever in the world it needs to go.At Aqua Vessels we pride ourselves on being a global container shipping company that delivers tailored solutions designed to meet the specific needs of each of our customers. Regardless of your cargo type, or final destination, we offer versatile solutions that cover air, land, and sea.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Model Section -->
+    <section class="model-section">
+        <div class="container">
+            <h2 class="model-title">3D MODEL</h2>
+            <div class="model-container">
+                <div class="card">
+                    <div class="model-container1">
+                        <div id="model-viewer"></div>
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            Loading CONTAINER-SHIP.GLB Model...
+                        </div>
+                        <div class="error-message" id="error-message">
+                            <h3>Model Loading Error</h3>
+                            <p>Unable to load CONTAINER-SHIP.GLB file.</p>
+                            <p>Please ensure the file is in the same directory as this HTML file.</p>
+                            <button class="control-btn" onclick="retryLoading()">Retry</button>
+                        </div>
+                    </div>
+                    
+                    <div class="instructions">
+                        <div>Use your mouse to rotate, scroll to zoom, and right-click to pan</div>
+                        <div class="controls">
+                            <button class="control-btn" onclick="resetView()">Reset View</button>
+                            <button class="control-btn" onclick="toggleWireframe()">Toggle Wireframe</button>
+                            <button class="control-btn" onclick="toggleLights()">Toggle Lights</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="logo-icon"><i class="fas fa-earth"></i></div>
+                    <div class="stat-number">150+</div>
+                    <div class="stat-text">Countries Served</div>
+                </div>
+                <div class="stat-card">
+                    <div class="logo-icon"><i class="fas fa-ship"></i></div>
+                    <div class="stat-number">500+</div>
+                    <div class="stat-text">Vessels</div>
+                </div>
+                <div class="stat-card">
+                    <div class="logo-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="stat-number">300+</div>
+                    <div class="stat-text">Ports Worldwide</div>
+                </div>
+                <div class="stat-card">
+                    <div class="logo-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number">10M+</div>
+                    <div class="stat-text">Employees</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+         <!-- Industries Section -->
+    <section class="industries">
+        <div class="container">
+            <div class="industries-header">
+                <h2 class="industries-title">OUR SERVICES</h2>
+                <div class="scroll-controls">
+                    <div class="scroll-arrow left-arrow" onclick="scrollIndustries('left')">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="scroll-arrow right-arrow" onclick="scrollIndustries('right')">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="industries-container" id="industries-container">
+                <div class="industry-card">
+                    <div class="industry-image" style="background-image: url('https://png.pngtree.com/thumb_back/fh260/background/20240613/pngtree-corn-field-view-of-agriculture-image_15749806.jpg');"></div>
+                    <div class="industry-content">
+                        <h3>AGRICULTURE</h3>
+                        <p>Temperature-controlled logistics for perishable goods with specialized handling.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image" style="background-image: url('https://media.istockphoto.com/id/529664572/photo/fruit-background.jpg?s=612x612&w=0&k=20&c=K7V0rVCGj8tvluXDqxJgu0AdMKF8axP0A15P-8Ksh3I=');"></div>
+                    <div class="industry-content">
+                        <h3>FRUITS</h3>
+                        <p>Cold chain solutions for fresh fruit with optimized transit times.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image" style="background-image: url('https://img.freepik.com/free-photo/modern-stationary-collection-arrangement_23-2149309643.jpg?semt=ais_incoming&w=740&q=80');"></div>
+                    <div class="industry-content">
+                        <h3>DEVICES & GADJETS</h3>
+                        <p>Cold chain solutions for fresh fruit with optimized transit times.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image" style="background-image: url('https://jbmsmartstart.in/wp-content/uploads/2023/09/vegetable-names.jpg');"></div>
+                    <div class="industry-content">
+                        <h3>VEGETABLES</h3>
+                        <p>All the world vegis are served on seasons with on time, get a pure .</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image" style="background-image: url('https://ryzerpharma.com/wp-content/uploads/2024/05/types-of-Pharmaceutical-Industry.jpg');"></div>
+                    <div class="industry-content">
+                        <h3>PHARMACEUTICALS</h3>
+                        <p>GDP-compliant logistics with temperature monitoring and validation.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image" style="background-image: url('https://img2.chinadaily.com.cn/images/202305/15/64619cd5a310b60580cce97d.jpeg');"></div>
+                    <div class="industry-content">
+                        <h3>AUTOMOBILES</h3>
+                        <p>Specialized equipment for vehicle transportation with minimal handling.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image" style="background-image: url('https://static.vecteezy.com/system/resources/previews/029/190/003/non_2x/detailed-close-up-images-showcasing-complex-mineral-textures-in-mountain-caves-free-photo.jpg');"></div>
+                    <div class="industry-content">
+                        <h3>MINING & MINERALS</h3>
+                        <p>Heavy-lift and project cargo solutions for mining equipment and minerals.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image" style="background-image: url('https://media.istockphoto.com/id/532570264/photo/multicolrored-plastic-resins.jpg?s=612x612&w=0&k=20&c=Q8qGcVg8g6kpPZW1k-dxOUhm32_R3Qyr5OoTvxQFDJM=');"></div>
+                    <div class="industry-content">
+                        <h3>PLASTIC & RUBBER</h3>
+                        <p>Cost-effective solutions for plastic and rubber products of all shapes.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image" style="background-image: url('https://media.istockphoto.com/id/869302164/photo/petrochemical-plant-at-twilight.jpg?s=612x612&w=0&k=20&c=rbzQ6zmdDnne7Z4meIllP2ltC56ieHyDhuTgDLm_m64=');"></div>
+                    <div class="industry-content">
+                        <h3>CHEMICALS</h3>
+                        <p>Safe and compliant transportation of hazardous and non-hazardous chemicals.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image" style="background-image: url('https://5.imimg.com/data5/HE/RB/GLADMIN-6817178/food-and-beverage.png');"></div>
+                    <div class="industry-content">
+                        <h3>FOOD & BEVERGIES</h3>
+                        <p>Food-grade logistics with strict hygiene and temperature control.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image" style="background-image: url('https://media.istockphoto.com/id/1686449097/photo/firewood-eucalyptus.jpg?s=612x612&w=0&k=20&c=h3Uw9vcOpwkrGx2SfFSqHTJX1R_SGKaEDUWEGzJz1js=');"></div>
+                    <div class="industry-content">
+                        <h3>PULP WOOD FORESTRY</h3>
+                        <p>Specialized handling for paper products and forestry materials.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="industry-image" style="background-image: url('https://certiview.com/wp-content/uploads/2021/05/retail.jpg');"></div>
+                    <div class="industry-content">
+                        <h3>RETAIL</h3>
+                        <p>End-to-end solutions for retail supply chains with cross-docking capabilities.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-pad" id="scroll-pad">
+                <!-- Dots will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+
+     <!-- Global Operations Section -->
+    <section class="global-operations">
+        <div class="container">
+            <h2 class="operations-title">GLOBAL OPERATIONS</h2>
+            
+            <div class="vertical-slides">
+                <!-- First Slide - Global Network -->
+                <div class="operation-slide">
+                    <div class="slide-image" style="background-image: url('https://images.stockcake.com/public/2/c/5/2c57f5c4-57c1-4854-ac33-61336b0314ba_large/digital-global-network-stockcake.jpg');"></div>
+                    <div class="slide-content">
+                        <h3>GLOBAL NETWORK</h3>
+                        <p>With offices in over 50 countries and partners across the globe, we provide seamless logistics solutions wherever your business takes you. Our integrated network ensures consistent service quality and reliable transit times.</p>
+                        <p>We specialize in handling complex supply chain requirements for multinational corporations, ensuring your goods move efficiently through customs and across borders.</p>
+                    </div>
+                </div>
+                
+                <!-- Second Slide - Technology Driven (with image on the right) -->
+                <div class="operation-slide technology-driven">
+                    <div class="slide-image" style="background-image: url('https://assets.martide.com/literature/78232361-f15f-46e1-ba63-881501db70a1/marine-tech-at-work-1-w1792x1024.jpg');"></div>
+                    <div class="slide-content">
+                        <h3>TECHNOLOGY DRIVEN</h3>
+                        <p>Our advanced logistics platform provides real-time visibility, predictive analytics, and automated documentation to streamline your supply chain. Access your shipment data anytime, anywhere through our customer portal.</p>
+                        <p>We leverage AI and machine learning to optimize routes, predict potential disruptions, and provide actionable insights to improve your logistics operations and reduce costs.</p>
+                    </div>
+                </div>
+
+                 <div class="vertical-slides">
+                <!-- First Slide - Global Network -->
+                <div class="operation-slide">
+                    <div class="slide-image" style="background-image: url('https://m.media-amazon.com/images/I/81grcsSI9zL.jpg');"></div>
+                    <div class="slide-content">
+                        <h3>SAFETY & RESPONSIBLE</h3>
+                        <p>With offices in over 50 countries and partners across the globe, we provide seamless logistics solutions wherever your business takes you. Our integrated network ensures consistent service quality and reliable transit times.</p>
+                        <p>We specialize in handling complex supply chain requirements for multinational corporations, ensuring your goods move efficiently through customs and across borders.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AQUA VESSELS</h3>
+                    <p>Providing world-class shipping and logistics solutions. Our global network and expertise ensure your cargo is in safe hands.</p>
+                </div>
+                <div class="footer-section">
+                    <h2>HEADQUATERS</h2>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Shipping Avenue, Logistics City</p>
+                    <p>Freeport, FL 33900, India</p>
+                </div>
+                <div class="footer-section">
+                    <h2>ONLINE HELP</h2>
+                    <p><i class="fas fa-phone"></i> 022 6637 8000</p>
+                    <p><i class="fas fa-envelope"></i> info@aquavessels.com</p>
+                    <p><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Aqua Vessels. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+         // Industries scrolling functionality
+        function scrollIndustries(direction) {
+            const container = document.getElementById('industries-container');
+            const scrollAmount = 320; // Width of card + gap
+            
+            if (direction === 'left') {
+                container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+        
+        // Generate scroll dots based on number of industry cards
+        function createScrollDots() {
+            const container = document.getElementById('industries-container');
+            const scrollPad = document.getElementById('scroll-pad');
+            const cards = container.querySelectorAll('.industry-card');
+            
+            // Clear existing dots
+            scrollPad.innerHTML = '';
+            
+            // Create dots
+            for (let i = 0; i < cards.length; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'scroll-dot';
+                if (i === 0) dot.classList.add('active');
+                
+                dot.addEventListener('click', () => {
+                    // Remove active class from all dots
+                    document.querySelectorAll('.scroll-dot').forEach(d => d.classList.remove('active'));
+                    
+                    // Add active class to clicked dot
+                    dot.classList.add('active');
+                    
+                    // Scroll to corresponding card
+                    container.scrollTo({
+                        left: cards[i].offsetLeft - container.offsetLeft - 20,
+                        behavior: 'smooth'
+                    });
+                });
+                
+                scrollPad.appendChild(dot);
+            }
+        }
+        
+        // Update active dot based on scroll position
+        function updateActiveDot() {
+            const container = document.getElementById('industries-container');
+            const cards = container.querySelectorAll('.industry-card');
+            const dots = document.querySelectorAll('.scroll-dot');
+            
+            // Find the card that's most in view
+            let mostVisibleIndex = 0;
+            let mostVisibleAmount = 0;
+            
+            cards.forEach((card, index) => {
+                const rect = card.getBoundingClientRect();
+                const visibleWidth = Math.min(rect.right, window.innerWidth) - Math.max(rect.left, 0);
+                
+                if (visibleWidth > mostVisibleAmount) {
+                    mostVisibleAmount = visibleWidth;
+                    mostVisibleIndex = index;
+                }
+            });
+            
+            // Update active dot
+            dots.forEach((dot, index) => {
+                if (index === mostVisibleIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            createScrollDots();
+            
+            const industriesContainer = document.getElementById('industries-container');
+            industriesContainer.addEventListener('scroll', updateActiveDot);
+        });
+                // Three.js variables
+        let scene, camera, renderer, controls;
+        let model;
+        let lightsEnabled = true;
+        let wireframeEnabled = false;
+        let frameCount = 0;
+        let lastTime = performance.now();
+        let fps = 0;
+        
+        // Initialize Three.js scene
+        function init() {
+            // Create scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xcddddc);
+            
+            // Create camera
+            camera = new THREE.PerspectiveCamera(75, 
+                document.getElementById('model-viewer').clientWidth / 
+                document.getElementById('model-viewer').clientHeight, 
+                0.1, 1000);
+            camera.position.set(0, 10, 15);
+            
+            // Create renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(
+                document.getElementById('model-viewer').clientWidth,
+                document.getElementById('model-viewer').clientHeight
+            );
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.setPixelRatio(window.devicePixelRatio);
+            document.getElementById('model-viewer').appendChild(renderer.domElement);
+            
+            // Add orbit controls
+controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.minDistance = 5;
+controls.maxDistance = 50;
+ // ← REMOVE OR CHANGE THIS LINE
+            
+            // Add enhanced lighting
+            setupLighting();
+            
+            // Add a subtle background plane
+            addBackground();
+            
+            // Load the CONTAINER-SHIP.GLB model
+            loadContainerShipModel();
+            
+            // Handle window resize
+            window.addEventListener('resize', onWindowResize);
+            
+            // Start animation loop
+            animate();
+        }
+        
+        // Set up enhanced lighting
+        function setupLighting() {
+            // Main directional light (sun)
+            const mainLight = new THREE.DirectionalLight(0xffffff, 1.2);
+            mainLight.position.set(10, 20, 10);
+            mainLight.castShadow = true;
+            mainLight.shadow.mapSize.width = 2048;
+            mainLight.shadow.mapSize.height = 2048;
+            mainLight.shadow.camera.near = 0.5;
+            mainLight.shadow.camera.far = 50;
+            mainLight.shadow.camera.left = -20;
+            mainLight.shadow.camera.right = 20;
+            mainLight.shadow.camera.top = 20;
+            mainLight.shadow.camera.bottom = 20;
+            scene.add(mainLight);
+            
+            // Ambient light for overall illumination
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+            
+            // Fill light to reduce harsh shadows
+            const fillLight = new THREE.DirectionalLight(0xffffff, 0.4);
+            fillLight.position.set(-10, 10, -10);
+            scene.add(fillLight);
+            
+            // Back light for rim lighting effect
+            const backLight = new THREE.DirectionalLight(0xffffff, 0.3);
+            backLight.position.set(0, 5, -15);
+            scene.add(backLight);
+            
+            // Store lights for toggling
+            scene.userData.lights = [mainLight, ambientLight, fillLight, backLight];
+        }
+        
+        // Add a subtle background
+        function addBackground() {
+            const planeGeometry = new THREE.PlaneGeometry(100, 100);
+            const planeMaterial = new THREE.MeshStandardMaterial({ 
+                color:0xffffff, 
+                roughness: 0.8,
+                metalness: 0.2
+            });
+            const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+            plane.rotation.x = -Math.PI / 2;
+            plane.position.y = -5;
+            plane.receiveShadow = true;
+           
+        }
+        
+        // Load the CONTAINER-SHIP.GLB model
+        function loadContainerShipModel() {
+            const loader = new THREE.GLTFLoader();
+            
+            loader.load(
+                'container_ship.glb', // Your model file path
+                function(gltf) {
+                    model = gltf.scene;
+                    
+                    // Scale and position the model appropriately
+                    model.scale.set(1, 1, 1);
+                    model.position.set(0, 0, 0);
+                    
+                    // Enable shadows and improve material appearance
+                    model.traverse(function(node) {
+                        if (node.isMesh) {
+                            node.castShadow = true;
+                            node.receiveShadow = true;
+                            
+                            // Enhance material properties for better appearance
+                            if (node.material) {
+                                node.material.roughness = 0.7;
+                                node.material.metalness = 0.3;
+                            }
+                        }
+                    });
+                    
+                    scene.add(model);
+                    
+                    // Center the model in view
+                    centerModel();
+                    
+                    // Hide loading text
+                    document.querySelector('.loading').style.display = 'none';
+                    
+                    // Update stats
+                    updateStats();
+                    
+                    console.log('container_ship.glb model loaded successfully');
+                },
+                function(xhr) {
+                    // Progress callback
+                    const percentLoaded = (xhr.loaded / xhr.total * 100);
+                    document.querySelector('.loading').innerHTML = 
+                        `<div class="spinner"></div>Loading CONTAINER-SHIP.GLB... ${percentLoaded.toFixed(0)}%`;
+                },
+                function(error) {
+                    console.error('Error loading CONTAINER-SHIP.GLB model:', error);
+                    document.querySelector('.loading').style.display = 'none';
+                    document.getElementById('error-message').style.display = 'block';
+                }
+            );
+        }
+        
+        // Center the model in the view
+        function centerModel() {
+            if (!model) return;
+            
+            const box = new THREE.Box3().setFromObject(model);
+            const center = box.getCenter(new THREE.Vector3());
+            const size = box.getSize(new THREE.Vector3());
+            
+            // Position the model at the center
+            model.position.x = -center.x;
+            model.position.y = -center.y;
+            model.position.z = -center.z;
+            
+            // Adjust camera to fit the model
+            const maxDim = Math.max(size.x, size.y, size.z);
+            const fov = camera.fov * (Math.PI / 180);
+            let cameraZ = Math.abs(maxDim / Math.sin(fov / 2));
+            
+            // Add some padding
+            cameraZ *= 1.5;
+            camera.position.z = cameraZ;
+            
+            controls.update();
+        }
+        
+        // Update performance stats
+        function updateStats() {
+            if (!model) return;
+            
+            let vertexCount = 0;
+            model.traverse(function(node) {
+                if (node.isMesh) {
+                    const geometry = node.geometry;
+                    if (geometry.isBufferGeometry) {
+                        vertexCount += geometry.attributes.position.count;
+                    }
+                }
+            });
+            
+            document.getElementById('stats').innerHTML = `FPS: ${fps} | Vertices: ${vertexCount.toLocaleString()}`;
+        }
+        
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            // Calculate FPS
+            frameCount++;
+            const currentTime = performance.now();
+            if (currentTime >= lastTime + 1000) {
+                fps = Math.round((frameCount * 1000) / (currentTime - lastTime));
+                frameCount = 0;
+                lastTime = currentTime;
+                
+                // Update stats display
+                updateStats();
+            }
+            
+            controls.update();
+            renderer.render(scene, camera);
+        }
+        
+        // Handle window resize
+        function onWindowResize() {
+            camera.aspect = document.getElementById('model-viewer').clientWidth / 
+                            document.getElementById('model-viewer').clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(
+                document.getElementById('model-viewer').clientWidth,
+                document.getElementById('model-viewer').clientHeight
+            );
+        }
+        
+        // UI Control Functions
+        function resetView() {
+            controls.reset();
+            centerModel();
+        }
+        
+        function toggleWireframe() {
+            if (!model) return;
+            
+            wireframeEnabled = !wireframeEnabled;
+            model.traverse(function(node) {
+                if (node.isMesh) {
+                    node.material.wireframe = wireframeEnabled;
+                }
+            });
+        }
+        
+        function toggleLights() {
+            lightsEnabled = !lightsEnabled;
+            const lights = scene.userData.lights;
+            
+            if (lights) {
+                lights.forEach(light => {
+                    light.visible = lightsEnabled;
+                });
+            }
+        }
+        
+        function retryLoading() {
+            document.getElementById('error-message').style.display = 'none';
+            document.querySelector('.loading').style.display = 'block';
+            loadContainerShipModel();
+        }
+        
+        // Initialize when page loads
+        window.onload = init;
+        
+    </script>
+</body>
+</html>
